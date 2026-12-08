@@ -17,10 +17,10 @@ jobs:
       SUDO_CMD: "sudo"
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: "${{ matrix.php }}"
           coverage: xdebug
@@ -55,7 +55,7 @@ jobs:
           fi
 
       - name: Cache Dependency
-        uses: actions/cache@v2
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ./vendor
           key: v3-dependencies-${{ matrix.php }}-${{ hashFiles('composer.json') }}
@@ -81,7 +81,7 @@ jobs:
           fi
 
       - name: Upload to Codecov
-        uses: codecov/codecov-action@v2
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           files: build/clover.xml
           verbose: true
@@ -98,16 +98,16 @@ jobs:
       TEST_URL: http://localhost:9999
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: 8.0
           extensions: memcached, pdo_mysql, mysqli, pdo_pgsql, pcntl
           ini-values: extension=opencensus.so
 
-      - uses: niden/actions-memcached@v7
+      - uses: niden/actions-memcached@9ff2b102979272958682d09bf262563039bea69c # v8
 
       - name: Install opencensus extension
         run: |
@@ -146,7 +146,7 @@ jobs:
 #        run: tests/integration/symfony4/test.sh
 
       - name: Upload to Codecov
-        uses: codecov/codecov-action@v2
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
             files: build/clover.xml
             verbose: true
