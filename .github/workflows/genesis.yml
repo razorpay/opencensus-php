@@ -5,4 +5,5 @@ on:
 jobs:
   Analysis:
     uses: razorpay/genesis/.github/workflows/quality-checks.yml@master
-    secrets: inherit
+    secrets:
+      SEMGREP_APP_TOKEN_PUBLIC: ${{ secrets.SEMGREP_APP_TOKEN_PUBLIC }}
