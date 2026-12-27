@@ -2,7 +2,7 @@
 # build oc-daemon binary
 #
 
-FROM golang:alpine as builder
+FROM golang:alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa as builder
 ENV GOPATH /go
 
 RUN apk update && apk add --no-cache git ca-certificates tzdata make && update-ca-certificates
