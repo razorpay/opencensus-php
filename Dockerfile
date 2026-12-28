@@ -31,4 +31,7 @@ php composer-setup.php && \
 php -r "unlink('composer-setup.php');" && \
 mv composer.phar /usr/bin/composer && chmod +x /usr/bin/composer
 
+# SBB autofix (T2): run as a non-root user (home /home/appuser); files added above stay root-owned
+RUN groupadd --system --gid 10001 appuser && useradd --system --uid 10001 --gid 10001 --create-home --home-dir /home/appuser --shell /usr/sbin/nologin appuser
+USER 10001:10001
 ENTRYPOINT ["bash"]

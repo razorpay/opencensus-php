@@ -3,6 +3,7 @@ services:
   php:
     command: ["-c", "sleep 1000000"]
     build: .
+    user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - .:/project
     environment:
